@@ -155,6 +155,7 @@ export default function AnimatedText({ phrases = [], className = '' }) {
       const y = rect ? rect.top - wrapperRect.top + rect.height * 0.5 : wrapperRect.height * 0.5
 
       requestAnimationFrame(() => {
+        if (!lettersRef.current) return
         gsap.fromTo(
           lettersRef.current,
           { opacity: 0, scale: 1.2, filter: 'blur(4px) brightness(2)' },
